@@ -1,0 +1,38 @@
+[Unit]
+Description=Independent private WebAI browser bridge
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=webai
+Group=webai
+WorkingDirectory=/opt/webai
+StateDirectory=webai-bridge
+StateDirectoryMode=0700
+RuntimeDirectory=webai-bridge
+RuntimeDirectoryMode=0700
+Environment=PATH=/opt/webai-runtime/node/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=HOME=/var/lib/webai-bridge
+Environment=XDG_CACHE_HOME=/var/lib/webai-bridge/cache
+Environment=TMPDIR=/run/webai-bridge
+Environment=TZ=Asia/Shanghai
+Environment=WEBAI_STORAGE=sqlite
+ExecStart=/opt/webai-runtime/node/bin/node /opt/webai/supervisor.js -xvfb -vnc
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+KillMode=control-group
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/webai-bridge /run/webai-bridge
+LimitNOFILE=4096
+TasksMax=512
+MemoryMax=4G
+CPUQuota=200%
+
+[Install]
+WantedBy=multi-user.target

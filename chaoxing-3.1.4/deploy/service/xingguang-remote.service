@@ -1,0 +1,29 @@
+[Unit]
+Description=Private control UI for the remote Chaoxing backend
+Requires=chaoxing-backend.service
+After=chaoxing-backend.service
+
+[Service]
+Type=simple
+User=chaoxing
+Group=chaoxing
+WorkingDirectory=/opt/xingguang
+StateDirectory=xingguang-remote
+StateDirectoryMode=0700
+Environment=XINGGUANG_STORAGE=sqlite
+ExecStart=/opt/xingguang/xingguang -host 127.0.0.1 -port 3312 -open=false -data /var/lib/xingguang-remote -backend-url http://127.0.0.1:3100 -backend-token-file /var/lib/chaoxing-backend/api-token
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/var/lib/chaoxing-backend
+ReadWritePaths=/var/lib/xingguang-remote
+LimitNOFILE=1024
+TasksMax=128
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target
